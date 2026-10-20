@@ -34,7 +34,7 @@ data/raw/                 the CSV goes here (git ignored)
 notebooks/                01_data_inspection.ipynb, later EDA and modelling notebooks
 src/inspect_data.py       read only data checks used in the proposal
 outputs/                  generated reports and figures
-docs/                     proposal drafts and notes
+docs/                     proposal draft text and notes
 ```
 
 ## Conventions
