@@ -1,0 +1,78 @@
+File: diabetes_012_health_indicators_BRFSS2015.csv
+
+== df.shape ==
+(253680, 22)
+
+== df.head() ==
+   Diabetes_012  HighBP  HighChol  CholCheck   BMI  Smoker  Stroke  HeartDiseaseorAttack  PhysActivity  Fruits  Veggies  HvyAlcoholConsump  AnyHealthcare  NoDocbcCost  GenHlth  MentHlth  PhysHlth  DiffWalk  Sex   Age  Education  Income
+0           0.0     1.0       1.0        1.0  40.0     1.0     0.0                   0.0           0.0     0.0      1.0                0.0            1.0          0.0      5.0      18.0      15.0       1.0  0.0   9.0        4.0     3.0
+1           0.0     0.0       0.0        0.0  25.0     1.0     0.0                   0.0           1.0     0.0      0.0                0.0            0.0          1.0      3.0       0.0       0.0       0.0  0.0   7.0        6.0     1.0
+2           0.0     1.0       1.0        1.0  28.0     0.0     0.0                   0.0           0.0     1.0      0.0                0.0            1.0          1.0      5.0      30.0      30.0       1.0  0.0   9.0        4.0     8.0
+3           0.0     1.0       0.0        1.0  27.0     0.0     0.0                   0.0           1.0     1.0      1.0                0.0            1.0          0.0      2.0       0.0       0.0       0.0  0.0  11.0        3.0     6.0
+4           0.0     1.0       1.0        1.0  24.0     0.0     0.0                   0.0           1.0     1.0      1.0                0.0            1.0          0.0      2.0       3.0       0.0       0.0  0.0  11.0        5.0     4.0
+
+== Target ==
+Diabetes_012
+
+== Predictors (21) ==
+HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, Fruits, Veggies, HvyAlcoholConsump, AnyHealthcare, NoDocbcCost, GenHlth, MentHlth, PhysHlth, DiffWalk, Sex, Age, Education, Income
+Every predictor has a documented coding: True
+
+== Class counts ==
+                                             meaning   count  percent
+Diabetes_012                                                         
+0             no diabetes (or only during pregnancy)  213703    84.24
+1                                        prediabetes    4631     1.83
+2                                           diabetes   35346    13.93
+
+== Missing values (total cells) ==
+0
+
+== Data types ==
+float64    22
+Columns holding non-whole numbers: none
+
+== Value ranges vs documented coding ==
+HighBP                 values=[0, 1]  ok=True
+HighChol               values=[0, 1]  ok=True
+CholCheck              values=[0, 1]  ok=True
+Smoker                 values=[0, 1]  ok=True
+Stroke                 values=[0, 1]  ok=True
+HeartDiseaseorAttack   values=[0, 1]  ok=True
+PhysActivity           values=[0, 1]  ok=True
+Fruits                 values=[0, 1]  ok=True
+Veggies                values=[0, 1]  ok=True
+HvyAlcoholConsump      values=[0, 1]  ok=True
+AnyHealthcare          values=[0, 1]  ok=True
+NoDocbcCost            values=[0, 1]  ok=True
+DiffWalk               values=[0, 1]  ok=True
+Sex                    values=[0, 1]  ok=True
+GenHlth                min=1 max=5 (expected 1-5)  levels=5  ok=True
+Age                    min=1 max=13 (expected 1-13)  levels=13  ok=True
+Education              min=1 max=6 (expected 1-6)  levels=6  ok=True
+Income                 min=1 max=8 (expected 1-8)  levels=8  ok=True
+MentHlth               min=0 max=30 (expected 0-30)  levels=31  ok=True
+PhysHlth               min=0 max=30 (expected 0-30)  levels=31  ok=True
+BMI                    min=12 max=98 median=27  levels=84
+Columns outside documented coding: none
+  rows with BMI >= 60: 868
+  rows with BMI >= 70: 599
+  rows with BMI >= 80: 281
+  rows with BMI >= 90: 54
+
+== Exact duplicate rows (all 22 columns) ==
+Rows that are repeated copies (keep='first'): 23899 (9.42% of rows)
+Rows involved in any duplicate group: 35086
+Rows unique after dropping copies: 229781
+Duplicate copies by class:
+              copies  class_rows  pct_of_class
+Diabetes_012                                  
+0              23648      213703         11.07
+1                  2        4631          0.04
+2                249       35346          0.70
+Largest identical group: 59 rows; groups with >= 10 rows: 339
+The most repeated response pattern (59 identical rows):
+{'Diabetes_012': 0, 'HighBP': 0, 'HighChol': 0, 'CholCheck': 1, 'BMI': 21, 'Smoker': 0, 'Stroke': 0, 'HeartDiseaseorAttack': 0, 'PhysActivity': 1, 'Fruits': 1, 'Veggies': 1, 'HvyAlcoholConsump': 0, 'AnyHealthcare': 1, 'NoDocbcCost': 0, 'GenHlth': 1, 'MentHlth': 0, 'PhysHlth': 0, 'DiffWalk': 0, 'Sex': 0, 'Age': 6, 'Education': 6, 'Income': 8}
+               duplicate copies  all rows
+mean Age band              7.51      8.03
+Predictor patterns that appear with more than one class label: 1834
