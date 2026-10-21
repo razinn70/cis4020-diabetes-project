@@ -29,7 +29,6 @@ jupyter notebook notebooks/01_data_inspection.ipynb
 
 ## Layout
 ```
-DO_AND_DONT.md            team rulebook, open decisions, known discrepancies
 data/raw/                 the CSV goes here (git ignored)
 notebooks/                01_data_inspection.ipynb, later EDA and modelling notebooks
 src/inspect_data.py       read only data checks used in the proposal
