@@ -47,20 +47,23 @@ Working rulebook for the team. Three kinds of entries are kept apart:
 ## 2. Suggested practice (open to team change)
 - Shared random seed `4020` across all notebooks.
 - 80/20 stratified train/test split, then 5 fold stratified cross validation on the training part.
-- Macro F1 as the primary metric, with per class precision, recall, F1 and confusion matrices.
 - Class weights first; resampling (for example SMOTE) only inside the training folds, if tried at all.
 - Keep raw data out of Git (`data/raw/` is ignored) and document the download instead.
 
-## 3. Unresolved team decisions
-1. **Which five indicators** and how they are chosen (domain chosen in advance vs selected from training folds). Not found in anything supplied so far.
-2. **Success threshold** for "five is good enough" (proposal: five predictor macro F1 at least 95% of the 21 predictor macro F1 on the test set, and both clearly above the baseline).
-3. **Duplicates**: keep all 23,899 repeated rows, or drop them before the split. Dropping removes 11.07% of class 0 but only 0.04% of class 1, so it changes the class balance.
-4. **BMI extremes**: 868 rows have BMI 60 or higher (max 98). Keep, cap, or flag.
-5. **Stronger model choice** (proposal: multinomial logistic regression and histogram gradient boosting).
-6. **Data in the repo**: commit the CSV (about 22 MB) or keep it out and document the download. License on the Kaggle source needs checking before committing.
+## 3. Team decisions (from Parts 1 and 2 of the proposal)
+- Five indicators: Age, BMI, HighBP, HighChol, PhysActivity (fixed before modelling).
+- Primary metric: macro F1. Baseline: majority class classifier.
+- Model: decision tree for both feature sets, same evaluation splits.
+- Target: five indicator model beats the baseline and is no more than 0.03 macro F1 below the 21 indicator model.
+
+### Still open
+1. Duplicates: keep, drop, or report both (Part 4 proposes both).
+2. BMI of 60 or more (868 rows): keep unless shown to be errors (Part 4 proposal).
+3. Whether to add a second stronger model (e.g. random forest) beyond the decision tree.
+4. Who owns the private GitHub repo.
 
 ## 4. Conflicts and discrepancies found (report, do not ignore)
 - **"35 features" vs 21.** The course handout repeats the UCI description, which says 35 features including "lab test results". The UCI variable table and our CSV both have 21 predictors, and none are lab results (`CholCheck` only records whether cholesterol was checked). Our proposal should use 21, taken from the CSV.
 - **UCI target is binary; our file is three class.** UCI #891 documents `Diabetes_binary` (0 = no diabetes, 1 = prediabetes or diabetes). The three class file comes from the Kaggle source the UCI page links to (alexteboul, "Diabetes Health Indicators Dataset"). Cite both.
 - **Survey year.** File names say BRFSS 2015; the UCI page's CDC link points to the 2014 BRFSS page. Use 2015, based on the file and the Kaggle source.
-- **Proposal template not yet seen.** Part 3 and Part 4 headings, and the completed Parts 1 and 2, have not been provided. Drafts stay provisional until they are.
+- **Proposal length.** The template is already about 3 pages with placeholders; the course limit is 1 to 2 pages.

@@ -1,52 +1,68 @@
 # Notes for Rajin (not for submission)
 
-## Open team decisions
-1. Which five indicators, and whether they are fixed in advance or ranked inside training folds.
-2. Success threshold. The draft proposes 95% of the 21 predictor macro F1.
-3. Duplicates: keep, drop, or compare both (draft says compare).
-4. BMI of 60 or more (868 rows): keep, cap or flag.
-5. Who owns the private GitHub repo, and whether the CSV is committed.
-6. Whether Parts 1 and 2 already fix the metric or the five indicators. If so, the draft follows them.
+## Things to raise with the team
+1. **Length.** The course limit is 1 to 2 pages. My two parts take about 1.3 pages, and Parts 1 and 2 about 0.6. The team will need to trim, or move the df.head() image to a smaller size.
+2. **Part 5 roles.** The template's placeholder roles give "data acquisition, cleaning, EDA" to Tylen, but you did the data inspection and wrote the methodology. Part 5 should say what you actually own (dataset, methodology, repository).
+3. **Part 7 needs your citation.** Give the Part 7 owner this:
+   CDC Diabetes Health Indicators [Dataset]. (2017). UCI Machine Learning Repository. https://doi.org/10.24432/C53919. Three class file from A. Teboul, Diabetes Health Indicators Dataset, Kaggle, 2021, CC0.
+4. **One model only.** Part 2 commits to a decision tree. That meets the "at least one stronger model" rule. A random forest would be an easy extra later if the team wants it.
+5. **Duplicates.** Part 4 proposes reporting results both with and without them. Confirm the team is fine with that.
+6. **GitHub owner.** Agree whose account owns the private repo.
 
-## How the draft maps to the report rubric
-| Rubric item (points) | Where the proposal sets it up |
+## How the course rubric is covered
+| Report rubric item (points) | Where the proposal sets it up |
 |---|---|
-| Problem and success metric (10) | Metric paragraph, proposed threshold |
-| Data wrangling (25) | Type casting, duplicate comparison, BMI review, 1,834 conflicting patterns |
-| EDA (10) | Done after the split, on training data only |
-| Modelling and baseline (20) | Majority baseline, logistic regression, gradient boosting, same conditions for 5 vs 21 |
-| Evaluation and error analysis (20) | Macro F1, CI on the difference, prediabetes recall, group recall, duplicate free test rows |
-| Ethics and limitations (10) | Self reported labels, one survey year, association only, not clinical |
-| Reproducibility (5) | Seed 4020, pipelines, repo with pinned environment |
+| Problem and success metric (10) | Parts 1 and 2 (Sanjida) |
+| Data wrangling (25) | Part 3 quality findings, Part 4 cleaning row |
+| EDA (10) | Part 4 EDA row |
+| Modelling and baseline (20) | Part 4 models row |
+| Evaluation and error analysis (20) | Part 4 evaluation row |
+| Ethics and limitations (10) | Part 3 limitations, Part 7 |
+| Reproducibility (5) | Seed, SHA256 hash, repo, demo row |
 
-## Requirement status
-| Requirement | Status |
-|---|---|
-| Dataset, size, fields, source, loaded sample | Drafted from real output |
-| Planned approach | Drafted |
-| Exact Part 3 and Part 4 headings, consistency with Parts 1 and 2 | Blocked until the template is shared |
-| Team, roles, timeline | Teammate's parts |
-| Two page limit | Check once all parts are in one document |
-| Private GitHub repo | Committed locally; this session cannot create new GitHub repos |
+## AI use disclosure (for Part 7)
+Rajin Uddin used Claude (Anthropic) to help write the data inspection script, check the dataset documentation, draft Parts 3 and 4, and set up the repository. All dataset figures come from running that code on our CSV. Rajin reviewed and edited the text and can explain all of it.
 
-## AI use disclosure (draft)
-Rajin Uddin used Claude (Anthropic) to help write the data inspection script and notebook, check the dataset documentation (UCI, Kaggle, BRFSS 2015 codebook), draft the dataset and planned approach sections, and set up the repository. All dataset figures come from running that code on our CSV. Rajin reviewed and edited the text and can explain all of it.
+## Explaining Part 3, line by line
+**Source and license.** The CDC runs a yearly phone survey of US adults called BRFSS. Someone on Kaggle took the 2015 survey (441,455 people, 330 questions), kept 21 questions related to diabetes, and published the cleaned file. CC0 means anyone can use it for anything.
 
-## What each part means, in plain terms
-**The inspection script** only reads the file. `df.shape` gives rows and columns, `df.head()` shows the first five rows, `value_counts()` counts each class, `isna()` looks for blanks, and the range checks confirm each column only holds the codes the survey uses (yes/no columns hold 0 or 1, Age runs 1 to 13). `duplicated()` flags rows that exactly copy an earlier row.
+**Target field.** Diabetes_012 is the answer we predict. 0 means no diabetes, 1 prediabetes, 2 diabetes.
 
-**Duplicates are kept for now** because the survey is mostly yes/no questions. Lots of healthy people answer identically, so a repeat is not proof of the same person twice. Deleting them would mostly shrink the no diabetes group and change the balance, so we test both ways.
+**Stored as floats.** Every value looks like 1.0 instead of 1. Harmless, but we convert them to whole numbers as a tidy cleaning step.
 
-**Conflicting patterns** are identical answers with different labels. No model can get both right, so they set a ceiling on performance. That is a good point to raise in the report.
+**Class imbalance.** 84% of people are class 0, and less than 2% are prediabetes. A model can look accurate while ignoring prediabetes completely.
 
-**Macro F1 instead of accuracy.** 84% of people have no diabetes, so always guessing "no diabetes" is 84% accurate but useless. Macro F1 scores each class on its own and averages them. Always guessing class 0 gives about 0.91 for class 0 and 0 for the other two, so the average is 0.30.
+**Duplicates.** The survey is mostly yes/no questions, so many healthy people give exactly the same answers. A repeated row is not proof of the same person twice. Deleting repeats would mostly shrink class 0 and change the balance, so we test both ways.
 
-**Locking the test set** is like not looking at the final exam while studying. If feature choice or tuning sees the test data, the score stops meaning anything. That is data leakage. Pipelines prevent it by learning things like scaling averages from training folds only.
+**1,834 conflicting patterns.** These are identical sets of answers with different labels. No model can get both right, so they set a ceiling on performance. Good point for the report.
 
-**Testing on rows with no copy in training** matters because a duplicate in both train and test is an easy, memorised answer that inflates the score.
+**Self reported labels.** People who have diabetes but were never diagnosed are counted as class 0. The labels are not perfect.
 
-**Two models.** Logistic regression gives each feature a weight you can explain. Gradient boosting stacks many small decision trees, each fixing the last one's mistakes, so it picks up patterns like BMI mattering more at older ages. If five indicators hold up for both, the result is more convincing.
+**35 vs 21 features.** The course handout copies the UCI summary, which says 35 features with lab results. The actual file has 21 survey answers and no lab tests. We report what the file contains.
 
-**Class weights** make mistakes on rare classes cost more, so the model cannot just ignore prediabetes (under 2% of rows).
+## Explaining Part 4, row by row
+**Acquisition.** Already done. The SHA256 hash is like a fingerprint of the file. If anyone's copy differs, the fingerprint will not match.
 
-**Bootstrap confidence interval.** Resample the test set many times, recompute the 5 vs 21 difference each time, and see how much it moves. If the interval is narrow and small, the five indicators really are close.
+**Cleaning.** Decision trees split data with questions like "is BMI above 30?". A BMI of 98 just lands on the high side of that question, so extreme values cannot drag the model the way they could in other models.
+
+**EDA on training data only.** If you study the test data while exploring, you are peeking at the exam. That is data leakage.
+
+**No scaling or one hot encoding.** Trees only compare a value to a cutoff, so the scale of a column does not matter, and ordered codes like Age band 1 to 13 already work as they are.
+
+**Models and validation.**
+* *Baseline:* always guess "no diabetes". It scores 0.30 macro F1 (0.91 for class 0, 0 for the other two, averaged). Any real model must beat that.
+* *Decision tree:* a flowchart of yes/no questions learned from the data.
+* *Tuning settings:*
+  * *max_depth:* how many questions deep the flowchart can go.
+  * *min_samples_leaf:* the smallest group allowed at the end of a branch.
+  * *class_weight:* makes mistakes on rare classes cost more.
+* *5 fold cross validation:* split the training data into 5 parts, train on 4, check on 1, and rotate. This picks the settings without touching the test set.
+* *Same split, folds, seed and grid for both feature sets:* the only difference between the two models is the number of inputs, so the comparison is fair.
+
+**Evaluation.**
+* *Macro F1:* scores each class separately, then averages. The 0.03 target comes from Part 2.
+* *Bootstrap 95% interval:* resample the test set many times and recompute the gap each time. This shows whether the gap is real or just luck.
+* *Rows with no copy in training:* checks that the score is not inflated by duplicates the tree simply memorised.
+* *Error rates by Sex, Age and Income:* checks fairness across groups.
+
+**Demo.** A notebook where you type in the five values (age band, BMI, blood pressure, cholesterol, activity) and the tree shows its prediction and the path of questions it followed to get there.
