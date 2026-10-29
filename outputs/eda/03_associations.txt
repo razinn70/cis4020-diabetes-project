@@ -1,0 +1,60 @@
+Mutual information with Diabetes_012 (nats), highest first:
+                      mutual_info  rank  selected
+GenHlth                    0.0468     1     False
+HighBP                     0.0377     2      True
+BMI                        0.0301     3      True
+Age                        0.0222     4      True
+HighChol                   0.0221     5      True
+DiffWalk                   0.0209     6     False
+Income                     0.0149     7     False
+PhysHlth                   0.0147     8     False
+HeartDiseaseorAttack       0.0130     9     False
+Education                  0.0085    10     False
+PhysActivity               0.0067    11      True
+Stroke                     0.0047    12     False
+CholCheck                  0.0031    13     False
+MentHlth                   0.0031    14     False
+HvyAlcoholConsump          0.0021    15     False
+Smoker                     0.0020    16     False
+Veggies                    0.0017    17     False
+Fruits                     0.0008    18     False
+NoDocbcCost                0.0008    19     False
+Sex                        0.0005    20     False
+AnyHealthcare              0.0001    21     False
+
+Ranks of the five selected indicators: Age 4, BMI 3, HighBP 2, HighChol 5, PhysActivity 11
+
+Strongest Spearman correlations between indicators:
+Education  Income      0.454
+GenHlth    PhysHlth    0.451
+           DiffWalk    0.422
+PhysHlth   DiffWalk    0.415
+GenHlth    Income     -0.353
+HighBP     Age         0.345
+MentHlth   PhysHlth    0.309
+DiffWalk   Income     -0.304
+HighBP     GenHlth     0.304
+           HighChol    0.299
+
+Spearman correlation of each indicator with Diabetes_012:
+GenHlth                 0.296
+HighBP                  0.272
+BMI                     0.236
+DiffWalk                0.222
+HighChol                0.211
+Age                     0.186
+HeartDiseaseorAttack    0.178
+Income                 -0.171
+PhysHlth                0.160
+Education              -0.127
+PhysActivity           -0.120
+Stroke                  0.107
+CholCheck               0.067
+Smoker                  0.063
+Veggies                -0.060
+HvyAlcoholConsump      -0.058
+MentHlth                0.044
+Fruits                 -0.041
+NoDocbcCost             0.038
+Sex                     0.031
+AnyHealthcare           0.014

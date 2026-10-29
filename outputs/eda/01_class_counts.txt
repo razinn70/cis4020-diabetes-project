@@ -1,0 +1,9 @@
+Training rows: 202,945
+
+                    class   count  percent
+Diabetes_012                              
+0             no diabetes  170963    84.24
+1             prediabetes    3705     1.83
+2                diabetes   28277    13.93
+
+Always predicting 'no diabetes' would score 84.2% accuracy but 0 recall on prediabetes and diabetes.
