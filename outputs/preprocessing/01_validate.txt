@@ -1,0 +1,37 @@
+File: sha256 ok, shape (253680, 22)
+Target present: True
+Predictors: 21, all documented: True
+
+Dtypes on load: {dtype('float64'): 22}
+Missing cells: 0
+Non-whole numbers: 0
+
+Column            allowed   observed  levels  ok
+Diabetes_012              0-2        0-2      3  True
+HighBP                    0-1        0-1      2  True
+HighChol                  0-1        0-1      2  True
+CholCheck                 0-1        0-1      2  True
+BMI                   numeric      12-98     84  True
+Smoker                    0-1        0-1      2  True
+Stroke                    0-1        0-1      2  True
+HeartDiseaseorAttack      0-1        0-1      2  True
+PhysActivity              0-1        0-1      2  True
+Fruits                    0-1        0-1      2  True
+Veggies                   0-1        0-1      2  True
+HvyAlcoholConsump         0-1        0-1      2  True
+AnyHealthcare             0-1        0-1      2  True
+NoDocbcCost               0-1        0-1      2  True
+GenHlth                   1-5        1-5      5  True
+MentHlth                 0-30       0-30     31  True
+PhysHlth                 0-30       0-30     31  True
+DiffWalk                  0-1        0-1      2  True
+Sex                       0-1        0-1      2  True
+Age                      1-13       1-13     13  True
+Education                 1-6        1-6      6  True
+Income                    1-8        1-8      8  True
+
+BRFSS non-response codes left: 0
+
+Problems: none
+Cleaning step: cast all columns to int64 -> [dtype('int64')]
+Nothing dropped, capped, scaled or encoded.

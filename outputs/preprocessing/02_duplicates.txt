@@ -1,0 +1,48 @@
+Rows: 253,680
+Extra copies (duplicated, keep='first'): 23,899 (9.42%)
+Rows involved in any repeat group: 35,086
+Rows left if deduplicated: 229,781
+Largest identical group: 59 rows; groups with >= 10 rows: 339
+
+Copies by class:
+                rows  extra_copies  pct_of_class  class_pct_now  class_pct_if_dedup
+Diabetes_012                                                                       
+no diabetes   213703         23648         11.07          84.24               82.71
+prediabetes     4631             2          0.04           1.83                2.01
+diabetes       35346           249          0.70          13.93               15.27
+
+Mean of each predictor, copies vs all rows (sorted by difference):
+                      all_rows  copies  difference
+PhysHlth                  4.24    0.08       -4.16
+MentHlth                  3.18    0.10       -3.08
+BMI                      28.38   25.47       -2.92
+GenHlth                   2.51    1.65       -0.86
+Age                       8.03    7.51       -0.52
+HighBP                    0.43    0.18       -0.24
+Smoker                    0.44    0.23       -0.22
+HighChol                  0.42    0.25       -0.17
+DiffWalk                  0.17    0.00       -0.17
+HeartDiseaseorAttack      0.09    0.01       -0.09
+NoDocbcCost               0.08    0.00       -0.08
+HvyAlcoholConsump         0.06    0.01       -0.04
+Stroke                    0.04    0.00       -0.04
+Sex                       0.44    0.45        0.01
+CholCheck                 0.96    0.99        0.03
+AnyHealthcare             0.95    1.00        0.05
+Veggies                   0.81    0.97        0.16
+Fruits                    0.63    0.84        0.20
+PhysActivity              0.76    0.98        0.22
+Education                 5.05    5.72        0.67
+Income                    6.05    7.63        1.57
+
+Distinct 21-answer patterns: 227,908
+Conflicting patterns (same answers, different labels): 1,834 covering 6,120 rows
+Rows even a perfect model must get wrong (it can only predict each pattern's most common label):
+                rows  in_conflicting_pattern  lost_to_majority_label  pct_of_class_lost
+Diabetes_012                                                                           
+no diabetes   213703                    4096                      43               0.02
+prediabetes     4631                     338                     309               6.67
+diabetes       35346                    1686                    1593               4.51
+Maximum achievable accuracy: 0.9923
+
+Decision: keep all rows; group identical 21-answer patterns (group_id) so 04_split.py never puts the same pattern in both train and test.

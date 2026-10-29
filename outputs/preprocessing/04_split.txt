@@ -1,0 +1,16 @@
+StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=4020), fold 1 = test
+Train: 202,945 rows (80.00%)
+Test:  50,735 rows (20.00%)
+
+Class % by partition:
+                all  train   test
+Diabetes_012                     
+no diabetes   84.24  84.24  84.24
+prediabetes    1.83   1.83   1.83
+diabetes      13.93  13.93  13.93
+
+Answer patterns in both train and test: 0
+Distinct 5-indicator combinations in the whole file: 4,663
+Test rows whose 5-indicator values also occur in train: 99.5% (unavoidable with so few combinations; full 21-answer patterns never cross)
+
+Saved data\splits\test_row_ids.csv (50,735 test row_ids)
