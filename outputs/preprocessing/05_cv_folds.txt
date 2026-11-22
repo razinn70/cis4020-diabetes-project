@@ -1,0 +1,13 @@
+Training rows: 202,945
+Rows per fold: 1: 40,708, 2: 40,351, 3: 40,846, 4: 40,302, 5: 40,738
+Class % by fold:
+class %      0     1      2
+fold                       
+1        84.05  1.85  14.09
+2        84.13  1.77  14.11
+3        84.33  1.83  13.84
+4        84.36  1.81  13.83
+5        84.33  1.87  13.80
+Answer patterns in more than one fold: 0
+
+Saved data/splits/cv_folds.csv

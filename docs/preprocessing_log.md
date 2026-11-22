@@ -1,6 +1,6 @@
 # Preprocessing log
 
-**Owner:** Tylen Callander · **Scripts:** `src/preprocessing/00_inspection.py` to `04_split.py`, `src/eda/01` to `03` · **Seed:** 4020
+**Owner:** Tylen Callander · **Scripts:** `src/preprocessing/00_inspection.py` to `05_cv_folds.py`, `src/eda/01` to `03` · **Seed:** 4020
 
 This log records every data preparation decision, the evidence behind it and where it comes from. Each number is copied from a script report in `outputs/preprocessing/` or `outputs/eda/`, so the final report can cite this file and anyone can re-run the scripts to check it.
 
@@ -124,6 +124,20 @@ The split uses `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=4020
 - The test rows are saved to `data/splits/test_row_ids.csv`. `row_id` is the 0-based row position in the raw CSV. Everyone uses this file, and nobody re-splits. The test set stays locked until final evaluation.
 - The split was reproduced on a second machine with identical test rows.
 - **Overlap on the five indicators.** Only 4,663 distinct combinations of the five indicators exist, so 99.5% of test rows have five-indicator values that also occur in training. This is unavoidable and is not leakage: the rows belong to different respondents, and their full 21-answer patterns never cross partitions.
+
+## 05 · Fixed cross-validation folds
+
+Section 6 of the team notebook tunes both trees with 5-fold cross-validation on the training set, grouping identical 21-answer patterns so none is in both a training fold and its validation fold. The folds were drawn in Colab with `StratifiedGroupKFold(5, shuffle=True, random_state=4020)` under scikit-learn 1.6.1.
+
+scikit-learn 1.8 changed how `StratifiedGroupKFold` shuffles groups, so the same seed gives different folds in newer versions. The top settings for the 21-indicator tree are a near tie, so different folds select a different tree: under scikit-learn 1.9.1 the notebook picked a depth 30 unweighted tree, and the test gap changed from 0.0039 to 0.0133.
+
+**Decision:** save the original folds to `data/splits/cv_folds.csv` (202,945 training rows, fold 1 to 5) and have the notebook read them, like the test split. `05_cv_folds.py` reproduces the scikit-learn 1.6.1 shuffle exactly and checks the result.
+
+| Fold | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Rows | 40,708 | 40,351 | 40,846 | 40,302 | 40,738 |
+
+Class shares stay within 0.3 percentage points of the training set in every fold, and no answer pattern appears in two folds. With the saved folds, a full rerun reproduces the published results in any scikit-learn version (best CV macro F1 0.3825 and 0.4043, the same tuned settings, and test macro F1 0.3943 and 0.3982).
 
 ## Input sets for modelling
 

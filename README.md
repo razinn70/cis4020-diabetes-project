@@ -4,7 +4,7 @@ University of Guelph, CIS*4020, Fall 2026. Group 23.
 
 **Question.** How well can five health indicators classify three diabetes status categories (no diabetes, prediabetes, diabetes) compared with all 21 predictors in the CDC Diabetes Health Indicators data?
 
-**Status:** data preparation and EDA done (see `docs/preprocessing_log.md`). The shared train/test split is fixed in `data/splits/test_row_ids.csv`. No models have been trained yet.
+**Status:** data preparation, EDA, modelling and test evaluation are done. Two tuned decision trees are saved in `models/`, and the evaluation and error analysis are in Section 8 of `notebooks/Group_23_Team_Notebook.ipynb`. The interactive demo will be a separate notebook.
 
 ## Data
 - File: `diabetes_012_health_indicators_BRFSS2015.csv` (253,680 rows × 22 columns: target `Diabetes_012` plus 21 predictors).
@@ -31,6 +31,7 @@ python src/preprocessing/01_validate.py        # codes, types and ranges vs the 
 python src/preprocessing/02_duplicates.py      # repeated records and conflicting labels
 python src/preprocessing/03_unusual_values.py  # extreme BMI values
 python src/preprocessing/04_split.py           # shared 80/20 split -> data/splits/test_row_ids.csv
+python src/preprocessing/05_cv_folds.py        # fixed CV folds for model tuning -> data/splits/cv_folds.csv
 ```
 
 **2. EDA** (`src/eda/`, training set only). Figures go to `outputs/eda/figures/` and summaries to `outputs/eda/`.
@@ -40,7 +41,9 @@ python src/eda/02_five_indicators.py           # the five selected indicators by
 python src/eda/03_associations.py              # how all 21 indicators relate to the class
 ```
 
-The split file is committed, so the models do not need `04_split.py` to be re-run. Running it again recreates the same test rows.
+Both split files are committed, so nobody needs to re-run `04_split.py` or `05_cv_folds.py`, and nobody should re-split. `04_split.py` recreates the same test rows with the pinned scikit-learn 1.9.1. `05_cv_folds.py` recreates the cross-validation folds originally drawn in Colab with scikit-learn 1.6.1; newer versions shuffle groups differently, so the notebook reads the saved folds and gives identical results in any version.
+
+**Team notebook in Colab:** upload the CSV, `data/splits/test_row_ids.csv` and `data/splits/cv_folds.csv` when Section 1 asks, and the two files in `models/` when Section 8 asks.
 
 ## Using the shared split
 Every modelling notebook or script loads the data the same way and never re-splits:
@@ -61,20 +64,22 @@ X_train_5, X_train_21, y_train = train_df[FIVE], train_df[ALL_21], train_df[TARG
 ## Layout
 ```
 data/raw/                 the CSV goes here (git ignored)
-data/splits/              test_row_ids.csv: the shared test set (committed)
-src/preprocessing/        00_inspection to 04_split, plus common.py (codebook, paths, loading)
+data/splits/              test_row_ids.csv (shared test set) and cv_folds.csv (fixed CV folds), both committed
+src/preprocessing/        00_inspection to 05_cv_folds, plus common.py (codebook, paths, loading)
 src/eda/                  01_class_counts to 03_associations, plus eda_common.py
-notebooks/                01_Inspection.ipynb, Group_23_Team_Notebook.ipynb (shared Colab notebook)
+notebooks/                01_Inspection.ipynb, Group_23_Team_Notebook.ipynb (shared Colab notebook: sections 1-8)
+models/                   decision_tree_5.joblib, decision_tree_21.joblib, README.md (training settings and CV results)
 outputs/preprocessing/    text reports from the preprocessing scripts
 outputs/eda/              EDA summaries; figures in outputs/eda/figures/
-docs/                     preprocessing_log.md (every cleaning decision and the EDA findings)
+docs/                     preprocessing_log.md (every cleaning decision and the EDA findings), meetings/ (meeting notes)
 ```
 
 ## Conventions
 - Random seed: `4020` everywhere.
 - One shared split: `data/splits/test_row_ids.csv`. Identical answer patterns are kept in one partition, and class shares match the full file.
+- Fixed cross-validation folds: `data/splits/cv_folds.csv`, so tuning gives the same results on every run.
 - The test set is not used until final evaluation.
 - All preprocessing, EDA and feature selection use training data only.
 
 ## AI use
-Generative AI (Claude, Anthropic) was used to help write the inspection, preprocessing and EDA code, this README, the preprocessing log and planning documents. Every team member is responsible for understanding and verifying the code they submit. Details are in the proposal and final report disclosures.
+Generative AI (Claude, Anthropic) was used to help write the inspection, preprocessing and EDA code, this README, the preprocessing log and planning documents, and to check the evaluation results and correct parts of the Section 8 write-up. Every team member is responsible for understanding and verifying the code they submit. Details are in the proposal and final report disclosures.

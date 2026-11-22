@@ -16,6 +16,7 @@ Both models were trained on the same 202,945 observations using the official spl
 
 - Algorithm: DecisionTreeClassifier (scikit-learn)
 - Random seed: 4020
+- Environment: Google Colab, scikit-learn 1.6.1 (the version stored in the saved files). Other versions load them with a warning but give the same predictions. Cross-validation reads the fixed folds in `data/splits/cv_folds.csv`, so retraining in any scikit-learn version reproduces these models and scores.
 - Validation: 5-fold StratifiedGroupKFold
 - Hyperparameter optimization: GridSearchCV
 - Scoring metric: Macro F1
@@ -33,7 +34,7 @@ Both models were trained on the same 202,945 observations using the official spl
 | Five indicators | 0.3825 |
 | All 21 indicators | 0.4043 |
 
-The difference between the two tuned models is approximately 0.0218, below the proposed comparison threshold of 0.03.
+The difference between the two tuned models is approximately 0.0218, below the team's 0.03 reference threshold (set before modelling; not part of the submitted proposal).
 
 These are cross-validation results from the training data, not final held-out test results.
 
