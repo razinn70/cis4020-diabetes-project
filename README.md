@@ -4,7 +4,7 @@ University of Guelph, CIS*4020, Fall 2026. Group 23.
 
 **Question.** How well can five health indicators classify three diabetes status categories (no diabetes, prediabetes, diabetes) compared with all 21 predictors in the CDC Diabetes Health Indicators data?
 
-**Status:** data preparation, EDA, modelling and test evaluation are done. Two tuned decision trees are saved in `models/`, and the evaluation and error analysis are in Section 8 of `notebooks/Group_23_Team_Notebook.ipynb`. The interactive demo will be a separate notebook.
+**Status:** data preparation, EDA, modelling and test evaluation are done. Two tuned decision trees are saved in `models/`, and the evaluation and error analysis are in Section 8 of `notebooks/Group_23_Team_Notebook.ipynb`. The presentation notebook, run live in class, is `notebooks/Group_23_Presentation.ipynb`.
 
 ## Data
 - File: `diabetes_012_health_indicators_BRFSS2015.csv` (253,680 rows × 22 columns: target `Diabetes_012` plus 21 predictors).
@@ -67,7 +67,8 @@ data/raw/                 the CSV goes here (git ignored)
 data/splits/              test_row_ids.csv (shared test set) and cv_folds.csv (fixed CV folds), both committed
 src/preprocessing/        00_inspection to 05_cv_folds, plus common.py (codebook, paths, loading)
 src/eda/                  01_class_counts to 03_associations, plus eda_common.py
-notebooks/                01_Inspection.ipynb, Group_23_Team_Notebook.ipynb (shared Colab notebook: sections 1-8)
+notebooks/                01_Inspection.ipynb, Group_23_Team_Notebook.ipynb (shared Colab notebook: sections 1-8),
+                          Group_23_Presentation.ipynb (presentation, run live in class)
 models/                   decision_tree_5.joblib, decision_tree_21.joblib, README.md (training settings and CV results)
 outputs/preprocessing/    text reports from the preprocessing scripts
 outputs/eda/              EDA summaries; figures in outputs/eda/figures/
