@@ -81,6 +81,3 @@ docs/                     preprocessing_log.md (every cleaning decision and the 
 - Fixed cross-validation folds: `data/splits/cv_folds.csv`, so tuning gives the same results on every run.
 - The test set is not used until final evaluation.
 - All preprocessing, EDA and feature selection use training data only.
-
-## AI use
-Generative AI (Claude, Anthropic) was used to help write the inspection, preprocessing and EDA code, this README, the preprocessing log and planning documents, and to check the evaluation results and correct parts of the Section 8 write-up. Every team member is responsible for understanding and verifying the code they submit. Details are in the proposal and final report disclosures.

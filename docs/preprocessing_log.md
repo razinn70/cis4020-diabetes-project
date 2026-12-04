@@ -13,11 +13,12 @@ This log records every data preparation decision, the evidence behind it and whe
 | 1 | All 22 columns load as `float64` | Cast to `int64` | Every value is a whole number, so nothing is lost | 01 |
 | 2 | Values outside the codebook | None found; nothing changed | Every column is inside its documented range, there are no missing cells, and no BRFSS "don't know / refused" codes remain | 01 |
 | 3 | 23,899 exact repeated rows (9.42%) | **Keep all rows** and group identical answer patterns | Dropping them would remove 11.07% of class 0 but only 0.04% of prediabetes, distorting the class mix | 02 |
-| 4 | 1,834 patterns with identical answers but different labels (6,120 rows) | Keep; record as a performance ceiling | These rows are real, irreducible label noise | 02 |
+| 4 | 1,834 patterns with identical answers but different labels (6,120 rows) | Keep; record as unavoidable error | These rows are real, irreducible label noise | 02 |
 | 5 | Extreme BMI (868 rows ≥ 60, 54 rows ≥ 90) | **Keep as recorded** | A decision tree is not pulled by extreme values, and any cut-off would be arbitrary | 03 |
 | 6 | Shared train/test split | Stratified, grouped 80/20 split saved to `data/splits/test_row_ids.csv` | Class shares are preserved, and no answer pattern appears in both partitions | 04 |
 | 7 | Encoding | None applied | Trees need no scaling, binaries are already 0/1, and ordinal codes keep their order as integers | — |
-| 8 | Class imbalance | Not resampled at this stage | Resampling is a modelling choice and, if used, must be applied inside the training data only | — |
+| 8 | Class imbalance | Not resampled; handled in modelling with `class_weight="balanced"`, selected by tuning for both trees | Reweighting happens inside training only, and macro-F1 is the main metric | — |
+| 9 | Reproducible tuning | Fixed cross-validation folds saved to `data/splits/cv_folds.csv` | Newer scikit-learn versions shuffle groups differently, so saving the folds keeps tuning identical in any version | 05 |
 
 ## 00 · Inspection (proposal stage, Rajin)
 
@@ -27,7 +28,7 @@ This log records every data preparation decision, the evidence behind it and whe
 - 23,899 repeated rows
 - 1,834 conflicting predictor patterns
 
-It changes nothing. Steps 01 to 04 below act on its findings.
+It changes nothing. Steps 01 to 05 below act on its findings.
 
 ## 01 · Validation
 

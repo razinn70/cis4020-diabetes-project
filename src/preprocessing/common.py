@@ -1,14 +1,17 @@
 """
-Shared settings and helpers for the preprocessing scripts (01-04).
+Shared settings and helpers for the preprocessing scripts (00-05) and the EDA scripts.
 
 Run the numbered scripts from the repository root, in order:
+    python src/preprocessing/00_inspection.py
     python src/preprocessing/01_validate.py
     python src/preprocessing/02_duplicates.py
     python src/preprocessing/03_unusual_values.py
     python src/preprocessing/04_split.py
+    python src/preprocessing/05_cv_folds.py
 
 None of them change the raw CSV. Each one prints its findings and saves them to
-outputs/preprocessing/. Only 04 writes data: data/splits/test_row_ids.csv.
+outputs/preprocessing/. Only 04 and 05 write data: data/splits/test_row_ids.csv
+and data/splits/cv_folds.csv.
 """
 
 import hashlib
